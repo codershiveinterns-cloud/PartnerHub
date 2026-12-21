@@ -28,6 +28,7 @@ export function organizationSchema(): Json {
     knowsAbout: ["Search engine optimization", "Technical SEO", "Local SEO", "E-commerce SEO", "Affiliate marketing"],
   };
 
+  if (contact.name) schema.founder = { "@type": "Person", name: contact.name };
   if (!placeholders.email && contact.email) schema.email = contact.email;
   if (!placeholders.phone && contact.phone) schema.telephone = contact.phone;
   if (!placeholders.address && formatAddress()) {
@@ -103,7 +104,7 @@ export function blogPostingSchema(post: BlogPost): Json {
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,
     mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
-    author: { "@type": "Organization", name: siteConfig.name },
+    author: { "@type": "Person", name: post.author },
     publisher: { "@id": ORG_ID },
     articleSection: post.category,
     inLanguage: siteConfig.language,

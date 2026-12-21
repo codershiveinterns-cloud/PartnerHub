@@ -9,8 +9,8 @@
 export const siteConfig = {
   /** Brand name. */
   name: "SEO Partner Hub",
-  /** Legal entity name used in legal pages. */
-  legalName: "SEO Partner Hub",
+  /** Legal entity / owner name used in legal pages. */
+  legalName: "Reena Godwal",
   tagline: "SEO services and affiliate partnerships, built on evidence.",
   description:
     "Technical, on-page, local and e-commerce SEO services delivered with transparent methods, clear reporting and no inflated promises.",
@@ -22,6 +22,8 @@ export const siteConfig = {
   language: "en",
 
   contact: {
+    /** Contact / owner name. */
+    name: "Reena Godwal",
     /** Receives contact-form emails via the visitor's mail app. */
     email: "support@seopartnerhub.com",
     /** Optional phone number. Leave empty to hide until confirmed. */
@@ -29,11 +31,11 @@ export const siteConfig = {
     /** Digits only, used for tel: links once a real number is added. */
     phoneHref: "",
     address: {
-      street: "",
-      city: "",
-      region: "",
-      postalCode: "",
-      country: "",
+      street: "ward no-15, Bhadwari",
+      city: "Sikar",
+      region: "Rajasthan",
+      postalCode: "332708",
+      country: "IN",
     },
     /** Optional business hours. Leave empty to hide until confirmed. */
     hours: "",
@@ -56,7 +58,7 @@ export const siteConfig = {
     /** Text logo is active until a final logo asset is supplied. */
     logo: false,
     phone: true,
-    address: true,
+    address: false,
     pricing: false,
     legal: false,
     team: false,
@@ -74,5 +76,7 @@ export const currentYear = new Date().getFullYear();
 
 export function formatAddress(separator = ", "): string {
   const a = siteConfig.contact.address;
-  return [a.street, a.city, a.region, a.postalCode, a.country].filter(Boolean).join(separator);
+  const locality = [a.street, a.city, a.region].filter(Boolean).join(separator);
+  if (locality && a.postalCode) return `${locality} - ${a.postalCode}`;
+  return [locality, a.postalCode].filter(Boolean).join(separator);
 }

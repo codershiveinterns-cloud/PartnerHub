@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, User } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
@@ -15,6 +15,7 @@ export default function ContactPage() {
   const { contact, placeholders } = siteConfig;
   const formattedAddress = formatAddress();
   const details = [
+    ...(contact.name ? [{ icon: User, label: "Name", value: contact.name, href: undefined }] : []),
     { icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}` },
     ...(!placeholders.phone && contact.phone
       ? [

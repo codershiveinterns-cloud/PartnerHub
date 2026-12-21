@@ -33,7 +33,7 @@ export const blogPosts: BlogPost[] = [
     category: "Technical SEO",
     publishedAt: "2026-12-01",
     readingMinutes: 6,
-    author: "SEO Partner Hub",
+    author: "Reena Godwal",
     body: [
       { type: "p", text: "A migration is any change that alters your URLs, templates, domain or platform. Done carefully, it can improve performance. Done in a hurry, it can quietly remove pages search engines relied on. The difference is almost always preparation." },
       { type: "h2", text: "Before launch" },
@@ -63,7 +63,7 @@ export const blogPosts: BlogPost[] = [
     category: "Analytics",
     publishedAt: "2026-11-17",
     readingMinutes: 5,
-    author: "SEO Partner Hub",
+    author: "Reena Godwal",
     body: [
       { type: "p", text: "Google Search Console is free, comes straight from Google, and is still one of the most misunderstood tools in SEO. Most confusion comes from reading a single metric in isolation." },
       { type: "h2", text: "The four metrics" },
@@ -90,7 +90,7 @@ export const blogPosts: BlogPost[] = [
     category: "Affiliate Marketing",
     publishedAt: "2026-11-03",
     readingMinutes: 5,
-    author: "SEO Partner Hub",
+    author: "Reena Godwal",
     body: [
       { type: "p", text: "Affiliate content sits at the intersection of marketing, search guidelines and consumer protection rules. Getting the basics right protects your readers, your rankings and your reputation." },
       { type: "h2", text: "Disclose clearly and early" },

@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, User } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { currentYear, formatAddress, siteConfig } from "@/config/site";
@@ -52,6 +52,12 @@ export function Footer() {
         <div>
           <h2 className="text-sm font-semibold text-white">Contact</h2>
           <address className="mt-4 space-y-3 text-sm not-italic text-muted">
+            {contact.name ? (
+              <p className="flex items-start gap-2.5">
+                <User aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-sky" />
+                <span>{contact.name}</span>
+              </p>
+            ) : null}
             <p className="flex items-start gap-2.5">
               <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-sky" />
               <a href={`mailto:${contact.email}`} className="break-all transition-colors hover:text-white">
